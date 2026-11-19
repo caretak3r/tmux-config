@@ -15,6 +15,17 @@ Each theme has an info row, in the colours of the theme:
 
 If your terminal is 220 columns or wider, all of this is on one row. If it is narrower, it uses two rows, so nothing is cut off. When you resize the terminal across 220 columns, the layout changes automatically.
 
+## Light and dark terminals
+
+tmux finds the background colour of each terminal. On a light terminal, the themes change the parts that sit on the terminal background:
+
+- zen and bubbles get a solid status bar (their bar is transparent on dark terminals).
+- Pane borders become soft grey, and the active border becomes a darker shade of the theme accent.
+- Pane titles (neon-hud, phosphor) and phosphor's amber pane text become dark.
+- The Adventure Time stage gets a night sky.
+
+On a dark terminal, the themes do not change. When your terminal changes between light and dark, tmux changes the colours immediately. You do not have to reload. The colours are set with the `light-theme-*` and `dark-theme-*` options; refer to `themes/_base.conf`.
+
 ## Install (macOS)
 
 ```sh

@@ -8,7 +8,9 @@ stages() { tmux list-panes -a -F '#{pane_id} #{pane_title}' | awk '$2 == "ooo" {
 
 case "$1" in
 pane)
-	tmux select-pane -t "$TMUX_PANE" -T ooo
+	# themeblack is the adventure theme's night sky on light terminals and the
+	# terminal's own background on dark ones (themes/adventure.conf)
+	tmux select-pane -t "$TMUX_PANE" -T ooo -P 'bg=themeblack'
 	exec "$HOME/.config/tmux/scripts/ooo.pl"
 	;;
 toggle)

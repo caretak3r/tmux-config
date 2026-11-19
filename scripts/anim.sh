@@ -1,6 +1,7 @@
 #!/bin/sh
 # Status-line animation frames keyed to the epoch second (status-interval 1).
-# Colours are hex without '#' (tmux would read '#x' inside #() as a format).
+# Colours are hex without '#' (tmux would read '#x' inside #() as a format);
+# train also takes a tmux theme colour name (themeblue) for light/dark terminals.
 #   anim.sh scan <width> <hot> <dim>    KITT scanner bouncing across <width> cells
 #   anim.sh pulse <on> <off> [glyph]    glyph alternating between two colours
 #   anim.sh spin <colour>               braille spinner
@@ -36,7 +37,7 @@ spin)
 train)
 	awk -v t="$t" -v w="${2:-16}" -v c="$3" 'BEGIN {
 		p = "0011010001110100101100011010"; n = length(p)
-		printf "#[fg=#%s]", c
+		printf "#[fg=%s]", (c ~ /^theme/ ? c : "#" c)
 		for (i = 0; i < w; i++) printf "%s", (substr(p, (t + i) % n + 1, 1) == "1" ? "⎺" : "⎽")
 	}'
 	;;
