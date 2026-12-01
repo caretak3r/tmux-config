@@ -8,6 +8,7 @@
 #   anim.sh train <width> <colour>      logic-analyzer square wave scrolling left
 #   anim.sh rainbow <text> <colours..>  text with a colour band sliding through it
 #   anim.sh cycle <secs> <items..>      show the next item every <secs> seconds
+#   anim.sh stars <width> <hi> <mid> <lo> <comet>  twinkling starfield with a passing comet
 
 # tmux jobs may run without a UTF-8 locale; awk then counts bytes instead of characters.
 # Multibyte sprites live in ooo.pl instead: this awk mangles them even with the locale set.
@@ -39,6 +40,22 @@ train)
 		p = "0011010001110100101100011010"; n = length(p)
 		printf "#[fg=%s]", (c ~ /^theme/ ? c : "#" c)
 		for (i = 0; i < w; i++) printf "%s", (substr(p, (t + i) % n + 1, 1) == "1" ? "⎺" : "⎽")
+	}'
+	;;
+stars)
+	# per-cell randomness is the shader hash fract(sin(x) * 43758.5453): a fixed
+	# sky per cell (x = i), a fresh brightness every second (x = i + t)
+	awk -v t="$t" -v w="${2:-16}" -v hi="$3" -v mid="$4" -v lo="$5" -v com="$6" '
+	function r(x) { x = sin(x) * 43758.5453; return x < 0 ? int(x) - x : x - int(x) }
+	BEGIN {
+		split("· · · ∗ ⋆ ✦ ✧", g, " "); p = t % (2 * w)
+		for (i = 0; i < w; i++) {
+			d = p - i
+			if (d == 0) printf "#[fg=#%s]●", com
+			else if (d > 0 && d < 4) printf "#[fg=#%s]%s", (d == 1 ? com : d == 2 ? mid : lo), (d == 1 ? "━" : "─")
+			else if (r(i * 12.9898) < 0.4) { b = r(i * 78.233 + t); printf "#[fg=#%s]%s", (b > 0.8 ? hi : b > 0.45 ? mid : lo), g[int(r(i * 39.346) * 7) + 1] }
+			else printf " "
+		}
 	}'
 	;;
 rainbow)

@@ -1,6 +1,6 @@
 # tmux-config
 
-My tmux setup: [oh-my-tmux](https://github.com/gpakosz/.tmux) as the base, six switchable themes, a live info row in every theme, animations, and a pixel-art Adventure Time stage.
+My tmux setup: [oh-my-tmux](https://github.com/gpakosz/.tmux) as the base, seven switchable themes, a live info row in every theme, animations, and a pixel-art Adventure Time stage.
 
 ![adventure theme](assets/adventure.gif)
 
@@ -21,7 +21,7 @@ tmux finds the background colour of each terminal. On a light terminal, the them
 
 - zen and bubbles get a solid status bar (their bar is transparent on dark terminals).
 - Pane borders become soft grey, and the active border becomes a darker shade of the theme accent.
-- Pane titles (neon-hud, phosphor) and phosphor's amber pane text become dark.
+- Pane titles (galaxy, neon-hud, phosphor) and phosphor's amber pane text become dark.
 - The Adventure Time stage gets a night sky.
 
 On a dark terminal, the themes do not change. When your terminal changes between light and dark, tmux changes the colours immediately. You do not have to reload. The colours are set with the `light-theme-*` and `dark-theme-*` options; refer to `themes/_base.conf`.
@@ -53,7 +53,7 @@ The prefix is `C-a`.
 
 | Keys | Action |
 |---|---|
-| `C-a C-t` | Theme picker. Push `1`–`6`. `●` shows the active theme. |
+| `C-a C-t` | Theme picker. Push `1`–`7`. `●` shows the active theme. |
 | `C-a M-t` | Go to the next theme. |
 | `C-a W` | Jump to a window in any session (fzf, with a live preview). |
 | `C-a B` | btop in a popup. |
@@ -80,6 +80,12 @@ The Land of Ooo. Each window tab has a different candy colour. The session name 
 Catppuccin Mocha. Rounded tabs, one icon for each program in a window, and a load spinner.
 
 ![bubbles](assets/bubbles.png)
+
+### galaxy
+
+Deep space. The status bar has a starfield that twinkles, and a comet goes across it. Each window tab has the colour of a planet (window 3 is Earth). A moon turns next to the clock. The active pane border shows a strip of night sky.
+
+![galaxy](assets/galaxy.png)
 
 ### neon-hud
 
@@ -116,7 +122,7 @@ themes/current.conf  link to the active theme (machine-local, not in git)
 scripts/theme.sh     theme picker and switcher
 scripts/hud.sh       CPU, memory, GPU, network and load for the info row (neon, signal or any palette)
 scripts/fit.sh       re-applies the info row(s) when the terminal crosses 220 columns
-scripts/anim.sh      status-bar animations (scan, pulse, spin, train, rainbow, cycle)
+scripts/anim.sh      status-bar animations (scan, pulse, spin, train, rainbow, cycle, stars)
 scripts/ooo.pl       Adventure Time pixel-art stage (8 fps, half-block pixels)
 scripts/ooo.sh       opens and closes the stage
 scripts/jump.sh      fzf window jumper
