@@ -1,7 +1,7 @@
 #!/usr/bin/perl
 # Land of Ooo stage: half-block pixel art (each cell = 2 stacked pixels, 24-bit colour)
 # of Finn, Jake and BMO walking over the hills, redrawn at 8 fps until the pane closes.
-# Sized for a 9-row pane (18 px). Run by `ooo.sh pane`; toggled with <prefix> A.
+# Sized for a 9-row pane (18 px). Run as the adventure theme's @widget_cmd; toggled with <prefix> A.
 use strict;
 use warnings;
 use utf8;

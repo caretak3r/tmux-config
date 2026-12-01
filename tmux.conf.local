@@ -143,6 +143,19 @@ bind M-t run "~/.config/tmux/scripts/theme.sh next"
 bind B display-popup -E -w 85% -h 85% -T '  system ' btop
 bind W display-popup -E -w 85% -h 75% -T '  jump ' ~/.config/tmux/scripts/jump.sh
 
+# theme widget: <prefix> A opens the active theme's floating pane, named by the
+# theme in @widget_cmd (scripts/widget.sh; themes without one show a message)
+bind A run "~/.config/tmux/scripts/widget.sh toggle"
+
+# session map: <prefix> S toggles a status row of every session → windows →
+# panes (themes/_base.conf @map, themes/_info.conf places it)
+bind S if -F '#{==:#{@show-map},on}' 'set -g @show-map off' 'set -g @show-map on' \; source-file ~/.config/tmux/themes/_info.conf \; display 'session map #{?#{==:#{@show-map},on},on,off}'
+
+# the session/window trees in the theme's colours (themes/_base.conf @tree_format);
+# #!important keeps Oh my tmux! from re-binding them to the stock choose-tree
+bind s choose-tree -Zs -F '#{E:@tree_format}' #!important
+bind w choose-tree -Zw -F '#{E:@tree_format}' #!important
+
 # public IP on the info row: on by default (kept across reloads); <prefix> N hides
 # or shows it, e.g. while sharing your screen
 if -F '#{==:#{@show-wan-ip},}' 'set -g @show-wan-ip on'

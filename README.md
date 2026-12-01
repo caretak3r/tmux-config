@@ -55,9 +55,11 @@ The prefix is `C-a`.
 |---|---|
 | `C-a C-t` | Theme picker. Push `1`–`7`. `●` shows the active theme. |
 | `C-a M-t` | Go to the next theme. |
-| `C-a W` | Jump to a window in any session (fzf, with a live preview). |
+| `C-a S` | Show or hide the session map row. |
+| `C-a s` / `C-a w` | The session and window trees, in the theme's colours. |
+| `C-a W` | Jump to any session, window or pane (fzf tree, with a live preview). |
 | `C-a B` | btop in a popup. |
-| `C-a A` | Open or close the Adventure Time stage (`adventure` theme only). |
+| `C-a A` | Open or close the theme's widget (the Adventure Time stage in `adventure`). |
 | `C-a Y` | Synchronize the panes in the window. |
 | `C-a r` | Reload the config. |
 | `C-a m` | Turn the mouse on or off. |
@@ -66,6 +68,12 @@ The prefix is `C-a`.
 The public IP address is shown by default. Push `C-a N` to hide it, for example when you share your screen. To hide it after every start, add `set -g @show-wan-ip off` to `tmux.conf.local`.
 
 The oh-my-tmux keys also apply. Refer to its [README](https://github.com/gpakosz/.tmux#bindings).
+
+## Session map
+
+`C-a S` adds one status row that lists every session, the windows in it and a pip for each pane: `demo 1:editor ▪▪▪ 2:server ▪ │ ops 1:deploy ▪▪`. The session, window and pane you are in are highlighted, and each theme colours the row itself. The row is built from tmux format loops only, so it costs nothing per second. Push `C-a S` again to hide it.
+
+`C-a W` shows the same tree in fzf with a live preview of the pane under the cursor; push Enter to go there.
 
 ## Themes
 
@@ -124,8 +132,8 @@ scripts/hud.sh       CPU, memory, GPU, network and load for the info row (neon, 
 scripts/fit.sh       re-applies the info row(s) when the terminal crosses 220 columns
 scripts/anim.sh      status-bar animations (scan, pulse, spin, train, rainbow, cycle, stars)
 scripts/ooo.pl       Adventure Time pixel-art stage (8 fps, half-block pixels)
-scripts/ooo.sh       opens and closes the stage
-scripts/jump.sh      fzf window jumper
+scripts/widget.sh    opens and closes the active theme's floating widget pane
+scripts/jump.sh      fzf session/window/pane jumper
 ```
 
 To add a theme, copy a file in `themes/` to `themes/<name>.conf` and change it. The picker finds it automatically.
