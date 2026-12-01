@@ -44,16 +44,19 @@ train)
 	;;
 stars)
 	# per-cell randomness is the shader hash fract(sin(x) * 43758.5453): a fixed
-	# sky per cell (x = i), a fresh brightness every second (x = i + t)
+	# sky per cell (x = i), a fresh brightness every second (x = i + t). Bright
+	# stars flare to ✦ and empty sky sparkles now and then. The status line redraws
+	# once a second, so the comet moves 3 cells a frame with a 4-cell tail.
 	awk -v t="$t" -v w="${2:-16}" -v hi="$3" -v mid="$4" -v lo="$5" -v com="$6" '
 	function r(x) { x = sin(x) * 43758.5453; return x < 0 ? int(x) - x : x - int(x) }
 	BEGIN {
-		split("· · · ∗ ⋆ ✦ ✧", g, " "); p = t % (2 * w)
+		split("· · · ∗ ⋆ ✦ ✧", g, " "); p = 3 * t % (2 * w)
 		for (i = 0; i < w; i++) {
 			d = p - i
 			if (d == 0) printf "#[fg=#%s]●", com
-			else if (d > 0 && d < 4) printf "#[fg=#%s]%s", (d == 1 ? com : d == 2 ? mid : lo), (d == 1 ? "━" : "─")
-			else if (r(i * 12.9898) < 0.4) { b = r(i * 78.233 + t); printf "#[fg=#%s]%s", (b > 0.8 ? hi : b > 0.45 ? mid : lo), g[int(r(i * 39.346) * 7) + 1] }
+			else if (d > 0 && d < 5) printf "#[fg=#%s]%s", (d < 3 ? com : d == 3 ? mid : lo), (d < 3 ? "━" : "─")
+			else if (r(i * 12.9898) < 0.4) { b = r(i * 78.233 + t); printf "#[fg=#%s]%s", (b > 0.7 ? hi : b > 0.4 ? mid : lo), (b > 0.85 ? "✦" : g[int(r(i * 39.346) * 7) + 1]) }
+			else if (r(i * 7.137 + t) > 0.94) printf "#[fg=#%s]✧", mid
 			else printf " "
 		}
 	}'
