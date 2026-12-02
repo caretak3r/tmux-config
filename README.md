@@ -1,6 +1,6 @@
 # tmux-config
 
-My tmux setup: [oh-my-tmux](https://github.com/gpakosz/.tmux) as the base, seven switchable themes, a live info row in every theme, animations, and a pixel-art Adventure Time stage.
+My tmux setup: [oh-my-tmux](https://github.com/gpakosz/.tmux) as the base, seven switchable themes that each do something the others do not, a live info row, a map of every session, window and pane, and a floating widget per theme (a pixel-art Adventure Time stage, a CRT oscilloscope).
 
 ![adventure theme](assets/adventure.gif)
 
@@ -79,43 +79,43 @@ The oh-my-tmux keys also apply. Refer to its [README](https://github.com/gpakosz
 
 ### adventure
 
-The Land of Ooo. Each window tab has a different candy colour. The session name shows a moving rainbow, and the catchphrases change every 6 seconds. `C-a A` opens a 9-row stage where Finn and Jake walk over the hills, BMO watches, and Lady Rainicorn flies past.
+The Land of Ooo, on a real clock. The bar accents and the candy window tabs follow the time of day: rose gold at dawn, sky blue by day, violet at dusk, and the gold night look after 20:00. The catchphrases react to what you just did — a bell, a zoom, a window rename, synchronized panes or a hot CPU each get their own answer, and the rest of the time they rotate as before. `C-a A` floats a 9-row stage over your panes where the sky follows the same clock, CPU sets the walking speed, memory makes Jake stretch taller, network traffic launches Lady Rainicorn, and BMO shows your window number and speaks the catchphrases.
 
 ![adventure](assets/adventure.png)
 
 ### bubbles
 
-Catppuccin Mocha. Rounded tabs, one icon for each program in a window, and a load spinner.
+Catppuccin Mocha. Rounded tabs, and the icon in each tab is coloured by the program that runs there — green for vim, yellow for python, pink for git. Pastel bubbles drift along the bar, grow, and pop. The pills react to the mouse: click the session pill for the session tree, the CPU row for btop, the clock for a calendar, and the disk numbers for df. The session map uses round pips in the same colours.
 
 ![bubbles](assets/bubbles.png)
 
 ### galaxy
 
-Deep space. The status bar has a starfield that twinkles, and a comet goes across it. Each window tab has the colour of a planet (window 3 is Earth). A moon turns next to the clock. The active pane border shows a strip of night sky.
+Deep space, now an observatory. The starfield in the status bar is the machine's weather: a busy CPU makes the sky denser and the stars flare more, and network traffic brings the comet back sooner. The moon next to the clock is the real moon — it shows the actual lunar phase, with the illuminated percentage on wide terminals. Window tabs are planets with a sized glyph and the active tab spells the planet's name (window 3 is Earth), and the active pane's title pill takes its planet's colour. Each pane's border shows its size, how long it has been idle, and its path.
 
 ![galaxy](assets/galaxy.png)
 
 ### neon-hud
 
-Cyan and magenta on black, with a CPU sparkline, a memory gauge and heat colours on the info row. The second status row lists the panes. Each pane has a title bar.
+Cyan and magenta on black: a cockpit that warns you. The right side shows a FAULT chip with the numbers of windows that have an unseen bell, a SYS word that names whatever runs hot (cpu, mem, disk or load) and floods the info row red while it lasts, the battery, and a T+ mission clock of the session's age. Window tabs are target brackets with a pane count, and their marker turns red for a bell and amber for activity. The second status row lists the panes, and each pane title bar shows a progress gauge and the result and time of the last command when a program or your shell reports them.
 
 ![neon-hud](assets/neon-hud.png)
 
 ### phosphor
 
-An amber CRT. The first status row has a KITT scanner, the windows and the clock. The info row has lamps that come on for keyboard, mouse, copy mode, zoom, sync and alerts, a devices count, CPU and network traces that fade like phosphor, a hex bus readout and binary seconds. The active pane border has a moving square wave.
+An amber CRT. The window tabs have afterglow: each tab's brightness decays with time since that window was last active, so you can see where you just were. The first row has a live CPU trace that falls back to the old KITT sweep when there is no signal, plus the windows and the clock. The info row has lamps for keyboard, mouse, copy mode, zoom, sync and alerts, a devices count, CPU and network traces that fade like phosphor, a hex bus readout and binary seconds. The active pane border carries a square wave driven by live CPU and network, which glitches when a bell rings, and `C-a A` opens a floating oscilloscope with decaying traces, a sweep beam, a trigger line and RX/TX VU bars.
 
 ![phosphor](assets/phosphor.png)
 
 ### rosepine
 
-The original Rosé Pine setup. The second status row lists the panes.
+The reading room. Words instead of instruments: the info row says `cpu 7 · mem 4 · net 4.7m↓ 43k↑` as a sentence, and the right side is a single italic dateline (the battery only appears under 25%). Window tabs are typographic — roman numerals, italic names, the current window underscored in iris, zoom spelled out as a word. The second status row is a session rail: every session as a soft rounded chip, yours inverted on iris, and it steps aside while the `C-a S` map is open. The session map, the trees and the `C-a W` jumper all wear the same Rosé Pine colours.
 
 ![rosepine](assets/rosepine.png)
 
 ### zen
 
-A quiet row at the bottom, Kanagawa colours, and dimmed inactive panes. The info row uses the same muted colours.
+A quiet row at the bottom, Kanagawa colours, and centred window tabs. Inactive panes dim what they already show instead of being repainted grey, so their colours survive. The info row is a single dot while all is well: hold the prefix, or let something run hot, and the full readout with IPs appears. Zoom a pane and everything but the clock goes away. An ensō ring beside the clock fills a quarter of the circle every 15 seconds, and `C-a A` floats the numbers at reading pace.
 
 ![zen](assets/zen.png)
 
@@ -130,10 +130,11 @@ themes/current.conf  link to the active theme (machine-local, not in git)
 scripts/theme.sh     theme picker and switcher
 scripts/hud.sh       CPU, memory, GPU, network and load for the info row (neon, signal or any palette)
 scripts/fit.sh       re-applies the info row(s) when the terminal crosses 220 columns
-scripts/anim.sh      status-bar animations (scan, pulse, spin, train, rainbow, cycle, stars)
+scripts/anim.sh      status-bar animations (scan, pulse, spin, train, rainbow, cycle, stars, moon)
 scripts/ooo.pl       Adventure Time pixel-art stage (8 fps, half-block pixels)
 scripts/widget.sh    opens and closes the active theme's floating widget pane
 scripts/jump.sh      fzf session/window/pane jumper
+scripts/<theme>-*    helpers that only one theme uses (bubbles fizz, phosphor scope and wave, zen calm gate, ...)
 ```
 
 To add a theme, copy a file in `themes/` to `themes/<name>.conf` and change it. The picker finds it automatically.
@@ -145,5 +146,5 @@ To add a theme, copy a file in `themes/` to `themes/<name>.conf` and change it. 
 ## Limits
 
 - macOS only. `hud.sh` and `net-ip.sh` use macOS commands (`sysctl`, `netstat -ibn`, `ioreg`, `ipconfig`, `networksetup`).
-- tmux re-runs status-bar scripts at most one time each second. Thus status-bar animations move at 1 fps. The Adventure Time stage is a pane, so it moves at 8 fps.
+- tmux re-runs status-bar scripts at most one time each second. Thus status-bar animations move at 1 fps. Theme widgets (`C-a A`) are panes, so the Adventure Time stage and the phosphor scope move at 8 fps.
 - `C-a M-t` works only if your terminal sends Option as Meta.
